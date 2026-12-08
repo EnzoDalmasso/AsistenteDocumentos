@@ -1,0 +1,179 @@
+# Asistente de documentos (RAG local)
+
+Asistente que responde preguntas en lenguaje natural usando únicamente el contenido de una carpeta de documentos de texto. Funciona 100 % en local con [Ollama](https://ollama.com): no usa APIs de pago ni envía datos fuera de la máquina. Cada respuesta indica de qué archivos salió y, si la información no está en los documentos, el sistema lo dice en lugar de inventar una respuesta.
+
+El proyecto incluye una API REST, tests unitarios y una evaluación automática con preguntas de respuesta conocida, para medir qué tan bien responde y si un cambio en el prompt mejora o empeora el resultado.
+
+## Características
+
+- Recuperación semántica: encuentra el fragmento relevante aunque la pregunta use otras palabras que el documento.
+- Respuestas fundamentadas solo en los documentos, con la lista de archivos fuente.
+- Rechazo explícito cuando la información no está disponible.
+- API REST con validación de entrada y documentación interactiva (Swagger).
+- Evaluación automática reproducible con puntaje.
+- Lógica de negocio probada con tests que no dependen del modelo.
+
+## Stack tecnológico
+
+| Área | Tecnología |
+|---|---|
+| Lenguaje | Python |
+| API | FastAPI, Pydantic, Uvicorn |
+| Modelo de embeddings | `nomic-embed-text` (Ollama) |
+| Modelo conversacional | `qwen2.5:7b` (Ollama) |
+| Cliente de modelos | librería `ollama` |
+| Tests | pytest |
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+    A[Documentos .txt] --> B[Partir en fragmentos]
+    B --> C[Embeddings<br/>nomic-embed-text]
+    C --> D[(Índice en memoria)]
+    Q[Pregunta] --> E[Embedding de la pregunta]
+    E --> F[Similitud coseno<br/>top-k fragmentos]
+    D --> F
+    F --> G[Prompt con fragmentos<br/>y reglas]
+    G --> H[LLM local<br/>qwen2.5:7b]
+    H --> R[Respuesta + fuentes]
+```
+
+1. **Indexado (al iniciar):** cada documento se parte en párrafos y cada párrafo se convierte en un vector con `nomic-embed-text`, usando el prefijo `search_document:` que recomienda el modelo.
+2. **Búsqueda (por cada pregunta):** la pregunta se convierte en un vector (prefijo `search_query:`) y se ordenan los fragmentos por similitud coseno. Se toman los 3 más parecidos.
+3. **Generación:** esos fragmentos, con su archivo de origen, se insertan en un prompt que obliga al modelo a responder solo con esa información, o a contestar "No encontré esa información en los documentos". La temperatura es 0 para que las respuestas sean reproducibles.
+4. **Salida:** el texto de la respuesta y la lista de archivos fuente, sin repetir.
+
+## Decisiones de diseño
+
+- **Todo local.** Los dos modelos corren en Ollama. Se priorizó que cualquiera pueda reproducir el proyecto sin cuenta ni costo.
+- **Similitud coseno escrita a mano, sin base vectorial.** Con un corpus chico, una búsqueda por fuerza bruta en memoria es suficiente y deja visible cómo funciona la recuperación. Una base vectorial recién aporta valor cuando el corpus crece.
+- **Fragmentos por párrafo.** Es simple y funciona bien con documentos cortos y bien estructurados, donde cada párrafo trata un tema.
+- **Prefijos del modelo de embeddings.** Se usaron los que recomienda su autor. En una comparación puntual separaron un poco mejor el fragmento correcto del incorrecto (diferencia de similitud de 0,021 sin prefijos contra 0,028 con prefijos).
+- **Dependencias inyectadas.** `indexar`, `buscar` y `responder` reciben como parámetro la función que calcula embeddings y la que genera texto. Los tests las reemplazan por versiones falsas, así la lógica se prueba rápido y sin Ollama.
+- **Evaluación antes de ajustar.** Primero se armó el conjunto de preguntas y recién después se modificó el prompt, para saber si cada cambio mejoraba o no.
+
+## Evaluación
+
+`evaluacion.py` ejecuta preguntas con respuesta conocida contra el sistema real. Cada caso define qué texto debe aparecer en la respuesta y, en algunos casos, qué texto no debe aparecer. Incluye preguntas cuya respuesta **no** está en los documentos, donde lo correcto es admitir que no se encuentra.
+
+| Versión del prompt | Preguntas | Aciertos |
+|---|---|---|
+| 1. Instrucciones básicas | 12 | 10 (83 %) |
+| 2. Instrucciones ajustadas | 12 | 11 (92 %) |
+| 2. Instrucciones ajustadas, con 5 preguntas nuevas que no se usaron para ajustar | 17 | 15 (88 %) |
+
+La versión 2 corrigió el caso más importante: el modelo se negaba a responder sobre devoluciones de productos en oferta aunque el fragmento correcto le llegaba. Las 5 preguntas nuevas sirvieron para comprobar que la mejora no era un ajuste a medida de las 12 originales.
+
+**Fallos que quedan:**
+
+- *Garantía de un televisor:* el modelo inventa que un televisor es un "electrodoméstico grande" (24 meses) cuando los documentos lo ubican como producto electrónico (12 meses). Es una inferencia que no está en el texto.
+- *Cambio de un producto en liquidación "si viene fallado":* el documento dice "falla de fábrica" y el modelo no relaciona ambas expresiones, así que contesta que no encontró la información (falso negativo).
+
+En ambos casos la búsqueda trajo los fragmentos correctos; el error está en la generación.
+
+## Limitaciones conocidas
+
+- El corpus de ejemplo es chico (3 documentos, 9 fragmentos) y sintético: políticas de una tienda ficticia.
+- La evaluación verifica la presencia de texto esperado en la respuesta; no evalúa si la redacción es buena ni detecta información inventada que acompañe a la correcta.
+- El modelo de 7B parámetros puede inventar equivalencias entre conceptos, como muestra el caso del televisor.
+- El índice se construye en memoria al iniciar y no se guarda; con muchos documentos el arranque sería lento.
+- Solo lee archivos `.txt`.
+
+## Seguridad
+
+- No requiere claves ni variables de entorno: los modelos corren en local y los documentos no salen de la máquina.
+- La entrada de la API se valida: la pregunta debe tener entre 3 y 300 caracteres.
+- La API no tiene autenticación ni límite de consultas, por lo que no está pensada para exponerse a internet tal como está.
+- El contenido de los documentos se inserta en el prompt. Si se usaran documentos de origen no confiable, un texto malicioso podría intentar darle instrucciones al modelo. Por eso conviene indexar solo documentos propios.
+
+## Estructura del proyecto
+
+```
+.
+├── api.py               # API FastAPI: /preguntar y /salud
+├── rag.py               # Fragmentos, embeddings, búsqueda, prompt y generación
+├── evaluacion.py        # Casos de evaluación y ejecución con puntaje
+├── documentos/          # Documentos de ejemplo (.txt)
+├── test_rag.py          # Tests del pipeline
+├── test_evaluacion.py   # Tests del criterio de evaluación
+└── requirements.txt
+```
+
+## Requisitos previos
+
+- Python 3. Desarrollado y probado con Python 3.14.
+- [Ollama](https://ollama.com) instalado y en ejecución.
+- Espacio para los modelos: `qwen2.5:7b` ocupa unos 4,7 GB y `nomic-embed-text` unos 270 MB.
+
+## Instalación
+
+```bash
+git clone https://github.com/EnzoDalmasso/AsistenteDocumentos.git
+cd AsistenteDocumentos
+
+ollama pull nomic-embed-text
+ollama pull qwen2.5:7b
+
+python -m venv .venv
+# Windows: .venv\Scripts\Activate.ps1   |   Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Ejecución
+
+```bash
+uvicorn api:app
+```
+
+El arranque tarda unos segundos porque calcula el índice. La documentación interactiva queda en `http://127.0.0.1:8000/docs`.
+
+## Uso
+
+### API
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| `GET` | `/salud` | Comprobación de estado |
+| `POST` | `/preguntar` | Responde una pregunta con base en los documentos |
+
+```bash
+curl -X POST http://127.0.0.1:8000/preguntar \
+  -H "Content-Type: application/json" \
+  -d '{"pregunta": "¿Cuánto cuesta el envío?"}'
+```
+
+```json
+{
+  "respuesta": "El envío cuesta 4500 pesos por pedidos por debajo de 50000 pesos. Para pedidos de más de 50000 pesos, el envío es gratis.",
+  "fuentes": ["envios.txt"]
+}
+```
+
+### Evaluación
+
+Usa el modelo real y tarda un par de minutos.
+
+```bash
+python evaluacion.py
+```
+
+### Tests
+
+No requieren que Ollama esté en ejecución.
+
+```bash
+pytest
+```
+
+### Usar documentos propios
+
+Copiá archivos `.txt` a la carpeta `documentos/`, separando los temas con una línea en blanco, y reiniciá la API.
+
+## Autor
+
+Enzo Dalmasso
+
+- GitHub: [EnzoDalmasso](https://github.com/EnzoDalmasso)
+- LinkedIn: [enzo-dalmasso](https://www.linkedin.com/in/enzo-dalmasso-804a78237)
+- Portfolio: [porfolio-enzo-dalmasso.vercel.app](https://porfolio-enzo-dalmasso.vercel.app/)
