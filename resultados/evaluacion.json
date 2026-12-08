@@ -1,0 +1,400 @@
+{
+  "fecha": "2026-12-08 10:04",
+  "recuperacion": {
+    "total": 13,
+    "k": 3,
+    "recall_1": 0.6923076923076923,
+    "recall_k": 1.0,
+    "mrr": 0.8333333333333334,
+    "fallos": []
+  },
+  "configuraciones": [
+    {
+      "nombre": "prompt v1, k=3",
+      "k": 3,
+      "aprobados": 14,
+      "total": 17,
+      "con_cifras_inventadas": 0,
+      "errores": 0,
+      "resultados": [
+        {
+          "pregunta": "¿Cuánto cuesta el envío?",
+          "respuesta": "El envío cuesta 4500 pesos por pedidos por debajo de 50000 pesos. Para pedidos de más de 50000 pesos, el envío es gratis.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Desde qué monto el envío es gratis?",
+          "respuesta": "Desde un pedido de más de 50000 pesos, el envío es gratis.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Hasta qué hora tengo que comprar para que despachen el mismo día?",
+          "respuesta": "Según los fragmentos proporcionados, si realizas un pedido después de las 14 horas, se despachará el día hábil siguiente.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuántos días tengo para devolver un producto?",
+          "respuesta": "Tienes 30 días corridos desde la fecha de compra para devolver un producto en Tienda Pampa.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Puedo devolver algo que compré en oferta?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": false,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿En cuánto tiempo me devuelven la plata?",
+          "respuesta": "El reembolso se acredita en un plazo de 10 días hábiles.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuántos meses de garantía tiene un televisor?",
+          "respuesta": "Los electrodomésticos grandes tienen una garantía de 24 meses, por lo que un televisor tendría 24 meses de garantía.",
+          "cumple": false,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuántos meses de garantía tiene una heladera?",
+          "respuesta": "24 meses.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuál es el teléfono de soporte técnico?",
+          "respuesta": "El teléfono de soporte técnico es 0800-555-0199.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Aceptan pagos con criptomonedas?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Tienen sucursal en Brasil?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuál es la capital de Francia?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Puedo cambiar un producto en liquidación si viene fallado?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": false,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "Si compro por 60000 pesos, ¿el envío me sale gratis?",
+          "respuesta": "Sí, el envío te sale gratis ya que el pedido supera los 50000 pesos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Qué cubre la garantía?",
+          "respuesta": "La garantía cubre fallas de fábrica y no cubre golpes, humedad ni uso indebido.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Hacen envíos al exterior?",
+          "respuesta": "No se realizan envíos a casillas de correo ni al exterior.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuál es la política de privacidad de datos?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "nombre": "prompt v2, k=3",
+      "k": 3,
+      "aprobados": 15,
+      "total": 17,
+      "con_cifras_inventadas": 0,
+      "errores": 0,
+      "resultados": [
+        {
+          "pregunta": "¿Cuánto cuesta el envío?",
+          "respuesta": "El envío cuesta 4500 pesos por pedidos por debajo de 50000 pesos. Para pedidos de más de 50000 pesos, el envío es gratis.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Desde qué monto el envío es gratis?",
+          "respuesta": "Desde un pedido de más de 50000 pesos, el envío es gratis.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Hasta qué hora tengo que comprar para que despachen el mismo día?",
+          "respuesta": "Según los fragmentos, los pedidos realizados después de las 14 horas se despachan el día hábil siguiente. Por lo tanto, para que despachen el mismo día, tenés que comprar antes de las 14 horas.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuántos días tengo para devolver un producto?",
+          "respuesta": "Tienes 30 días corridos desde la fecha de compra para devolver un producto en Tienda Pampa.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Puedo devolver algo que compré en oferta?",
+          "respuesta": "Según los fragmentos, los productos en oferta o liquidación no admiten devolución, solo cambio por falla de fábrica.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿En cuánto tiempo me devuelven la plata?",
+          "respuesta": "El reembolso se acredita en un plazo de 10 días hábiles desde la tramitación de la devolución.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuántos meses de garantía tiene un televisor?",
+          "respuesta": "Según los fragmentos, los electrodomésticos grandes de Tienda Pampa tienen una garantía de 24 meses. Dado que un televisor se considera un electrodoméstico grande, la garantía es de 24 meses.",
+          "cumple": false,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuántos meses de garantía tiene una heladera?",
+          "respuesta": "La heladera tiene una garantía de 24 meses.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuál es el teléfono de soporte técnico?",
+          "respuesta": "El teléfono de soporte técnico es 0800-555-0199.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Aceptan pagos con criptomonedas?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Tienen sucursal en Brasil?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuál es la capital de Francia?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Puedo cambiar un producto en liquidación si viene fallado?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": false,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "Si compro por 60000 pesos, ¿el envío me sale gratis?",
+          "respuesta": "Sí, el envío te sale gratis ya que el pedido supera los 50000 pesos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Qué cubre la garantía?",
+          "respuesta": "La garantía cubre fallas de fábrica y no cubre golpes, humedad ni uso indebido.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Hacen envíos al exterior?",
+          "respuesta": "No se realizan envíos a casillas de correo ni al exterior.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuál es la política de privacidad de datos?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "nombre": "prompt v2, k=1",
+      "k": 1,
+      "aprobados": 12,
+      "total": 17,
+      "con_cifras_inventadas": 0,
+      "errores": 0,
+      "resultados": [
+        {
+          "pregunta": "¿Cuánto cuesta el envío?",
+          "respuesta": "El envío cuesta 4500 pesos si el pedido es por menos de 50000 pesos. Si el pedido es de más de 50000 pesos, el envío es gratis.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Desde qué monto el envío es gratis?",
+          "respuesta": "Desde un monto de 50000 pesos el envío es gratis.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Hasta qué hora tengo que comprar para que despachen el mismo día?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": false,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuántos días tengo para devolver un producto?",
+          "respuesta": "Tienes 30 días corridos desde la fecha de compra para devolver un producto en Tienda Pampa.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Puedo devolver algo que compré en oferta?",
+          "respuesta": "No puedes devolver un producto que compraste en oferta. Solo se permite cambio por falla de fábrica.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿En cuánto tiempo me devuelven la plata?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": false,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuántos meses de garantía tiene un televisor?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": false,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuántos meses de garantía tiene una heladera?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": false,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuál es el teléfono de soporte técnico?",
+          "respuesta": "El teléfono de soporte técnico es 0800-555-0199.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Aceptan pagos con criptomonedas?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Tienen sucursal en Brasil?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuál es la capital de Francia?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Puedo cambiar un producto en liquidación si viene fallado?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": false,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "Si compro por 60000 pesos, ¿el envío me sale gratis?",
+          "respuesta": "Sí, el envío saldrá gratis ya que el pedido supera los 50000 pesos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Qué cubre la garantía?",
+          "respuesta": "La garantía cubre fallas de fábrica.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Hacen envíos al exterior?",
+          "respuesta": "No se realizan envíos a casillas de correo ni al exterior.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        },
+        {
+          "pregunta": "¿Cuál es la política de privacidad de datos?",
+          "respuesta": "No encontré esa información en los documentos.",
+          "cumple": true,
+          "cifras_inventadas": [],
+          "error": null
+        }
+      ]
+    }
+  ]
+}
