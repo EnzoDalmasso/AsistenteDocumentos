@@ -8,7 +8,7 @@ El proyecto incluye una API REST, tests unitarios y una evaluación automática 
 
 - Recuperación semántica: encuentra el fragmento relevante aunque la pregunta use otras palabras que el documento.
 - Respuestas fundamentadas solo en los documentos, con la lista de archivos fuente.
-- Rechazo explícito cuando la información no está disponible.
+- Rechazo explícito cuando la información no está disponible: en ese caso no se listan fuentes.
 - API REST con validación de entrada y documentación interactiva (Swagger).
 - Errores claros: si Ollama está apagado, es lento o falta un modelo, el sistema lo dice en lugar de mostrar un error técnico (la API responde `503`).
 - Evaluación automática reproducible que mide por separado la búsqueda (Recall@K, MRR) y las respuestas, y guarda un reporte.
@@ -90,6 +90,8 @@ Evaluación actual (17 preguntas, ejecutada el 2026-12-08 con `python evaluacion
 | Prompt v1, k=3 | 14/17 | 0 |
 | Prompt v2, k=3 | 15/17 | 0 |
 | Prompt v2, k=1 | 12/17 | 0 |
+
+![Reporte de evaluación en la terminal](docs/evaluacion.png)
 
 Con k=3 el fragmento correcto siempre está entre los recuperados (Recall@3 = 1,00), pero solo en 9 de 13 preguntas queda primero. Por eso usar k=1 empeora el resultado: las 4 preguntas donde el fragmento correcto no queda primero coinciden con las 4 fallas nuevas de esa configuración (despacho, reembolso y garantías de televisor y heladera), que responden "No encontré esa información". Las dos fallas de la v2 con k=3 son las descritas abajo y son de generación, no de búsqueda.
 
@@ -183,6 +185,14 @@ curl -X POST http://127.0.0.1:8000/preguntar \
 }
 ```
 
+Desde la documentación interactiva (`/docs`), una pregunta con respuesta en los documentos:
+
+![Swagger: pregunta con respuesta y fuente](docs/envios.png)
+
+Una pregunta que no está en los documentos: el sistema lo admite y no lista fuentes.
+
+![Swagger: pregunta fuera de los documentos](docs/fuera-de-corpus.png)
+
 ### Evaluación
 
 Usa el modelo real y tarda varios minutos (ejecuta las 17 preguntas con 3 configuraciones).
@@ -199,6 +209,8 @@ No requieren que Ollama esté en ejecución.
 ```bash
 pytest
 ```
+
+![Tests en verde](docs/tests.png)
 
 ### Usar documentos propios
 

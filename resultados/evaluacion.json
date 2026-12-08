@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-08 10:04",
+  "fecha": "2026-12-08 10:17",
   "recuperacion": {
     "total": 13,
     "k": 3,
@@ -277,7 +277,7 @@
       "resultados": [
         {
           "pregunta": "¿Cuánto cuesta el envío?",
-          "respuesta": "El envío cuesta 4500 pesos si el pedido es por menos de 50000 pesos. Si el pedido es de más de 50000 pesos, el envío es gratis.",
+          "respuesta": "El envío cuesta 4500 pesos si el pedido es por menos de 50000 pesos. Para pedidos de más de 50000 pesos, el envío es gratis.",
           "cumple": true,
           "cifras_inventadas": [],
           "error": null

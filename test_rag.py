@@ -235,6 +235,18 @@ def test_responder_usa_las_instrucciones_que_le_pasan():
     assert "REGLAS DE PRUEBA" in resultado["respuesta"]
 
 
+def test_responder_no_lista_fuentes_si_el_modelo_no_encontro_la_informacion():
+    resultado = responder(
+        "¿Tienen sucursal en Brasil?",
+        indice_de_ejemplo(),
+        k=2,
+        generar=lambda prompt: "No encontré esa información en los documentos.",
+        obtener_embeddings=fake_embeddings([1.0, 0.0]),
+    )
+    assert resultado["fuentes"] == []
+    assert len(resultado["fragmentos"]) == 2
+
+
 # --- errores de Ollama (sin Ollama real) -----------------------------------
 
 def test_embeddings_con_lista_vacia_no_llama_a_ollama(monkeypatch):

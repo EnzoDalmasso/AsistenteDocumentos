@@ -16,6 +16,7 @@ MODELO_CHAT = "qwen2.5:7b"
 PREFIJO_DOCUMENTO = "search_document: "
 PREFIJO_PREGUNTA = "search_query: "
 TIMEOUT_SEGUNDOS = 120
+MENSAJE_SIN_INFORMACION = "No encontré esa información en los documentos."
 
 INSTRUCCIONES = (
     "Sos un asistente de atención al cliente. "
@@ -25,7 +26,7 @@ INSTRUCCIONES = (
     "Si la pregunta menciona un producto, elegí la categoría que mejor le corresponde "
     "según los fragmentos. "
     "Solo si ningún fragmento trata el tema de la pregunta, respondé exactamente: "
-    "No encontré esa información en los documentos. "
+    f"{MENSAJE_SIN_INFORMACION} "
     "Respondé en español, de forma breve."
 )
 
@@ -192,11 +193,19 @@ def responder(
     obtener_embeddings: FuncionEmbeddings = embeddings,
     instrucciones: str = INSTRUCCIONES,
 ) -> dict:
-    """Devuelve la respuesta, las fuentes sin repetir y los fragmentos usados."""
+    """Devuelve la respuesta, las fuentes sin repetir y los fragmentos usados.
+
+    Si el modelo dice que no encontró la información, no se listan fuentes:
+    los archivos recuperados no respaldan ninguna respuesta. Los fragmentos
+    sí se devuelven siempre, porque la evaluación los necesita.
+    """
     fragmentos = buscar(pregunta, indice, k, obtener_embeddings)
     prompt = armar_prompt(pregunta, fragmentos, instrucciones)
     texto = generar(prompt)
-    fuentes = list(dict.fromkeys(f["fuente"] for f in fragmentos))
+    if MENSAJE_SIN_INFORMACION.lower() in texto.lower():
+        fuentes = []
+    else:
+        fuentes = list(dict.fromkeys(f["fuente"] for f in fragmentos))
     return {
         "respuesta": texto,
         "fuentes": fuentes,
