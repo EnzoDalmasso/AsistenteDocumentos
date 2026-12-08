@@ -4,6 +4,8 @@ Asistente que responde preguntas en lenguaje natural usando únicamente el conte
 
 El proyecto incluye una API REST, tests unitarios y una evaluación automática con preguntas de respuesta conocida, para medir qué tan bien responde y si un cambio en el prompt mejora o empeora el resultado.
 
+**Video de demostración:** [ver en LinkedIn](https://www.linkedin.com/posts/enzo-dalmasso-804a78237_python-rag-fastapi-activity-7536061106314977280-x7Tt)
+
 ## Características
 
 - Recuperación semántica: encuentra el fragmento relevante aunque la pregunta use otras palabras que el documento.
